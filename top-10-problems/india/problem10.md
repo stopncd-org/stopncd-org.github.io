@@ -6,7 +6,7 @@ region_url: "/top-10-problems/india/"
 number: 10
 color: "#007cbd"
 problem_title: "SINGULAR FOCUS ON GLUCOSE"
-problem_desc: "Physicians do not have access to other indicators important for diabetes management such as behavioural, physiological, and environmental factors, and instead rely predominantly on blood glucose to guide treatment decisions."
+problem_desc: "Patients lack user-friendly and affordable biobehavioural monitoring tools to track behavioural, physiological, and environmental factors critical to diabetes management."
 prev_url: "/top-10-problems/india/problem9/"
 next_url: ""
 permalink: /top-10-problems/india/problem10/

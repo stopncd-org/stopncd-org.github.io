@@ -139,6 +139,7 @@ img { max-width: 100%; height: auto; display: block; }
   position: relative;
   overflow: hidden;
   line-height: 0;   /* removes gap below img */
+  background: #fff; /* fills the clipped-away areas around the wave (else body #eaeaee shows through) */
 }
 
 /* The image is clipped to the wave shape */

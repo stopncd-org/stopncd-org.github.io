@@ -56,7 +56,7 @@ permalink: /top-10-problems/india/
   </a>
   <a href="/top-10-problems/india/problem10/" class="prob-card" style="background:#007cbd">
     <p class="prob-card-title">Singular Focus on Glucose</p>
-    <p class="prob-card-desc">Physicians rely predominantly on blood glucose and lack access to behavioural, physiological, and environmental indicators important for diabetes management.</p>
+    <p class="prob-card-desc">Patients lack user-friendly and affordable biobehavioural monitoring tools to track behavioural, physiological, and environmental factors critical to diabetes management.</p>
     <span class="prob-card-btn">More info</span>
   </a>
 </div>
