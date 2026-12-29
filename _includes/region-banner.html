@@ -1,0 +1,8 @@
+{% if include.region_url contains 'rural-georgia' %}{% assign region_image = '/assets/images/top-10-headers/diabetes-in-rural-georgia.png' %}{% else %}{% assign region_image = '/assets/images/top-10-headers/diabetes-in-india.png' %}{% endif %}
+<section class="region-banner{% if include.link %} region-banner--problem{% endif %}">
+  <div class="fe">
+    {% if include.link %}<a class="fe-img" href="{{ include.region_url | relative_url }}">{% else %}<div class="fe-img">{% endif %}
+      <img src="{{ region_image | relative_url }}" alt="Top 10 Problems: {{ include.label }}" />
+    {% if include.link %}</a>{% else %}</div>{% endif %}
+  </div>
+</section>

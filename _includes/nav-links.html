@@ -1,0 +1,6 @@
+<ul>
+  <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="is-active" aria-current="page"{% endif %}>Home</a></li>
+  <li><a href="{{ '/top-10-problems/' | relative_url }}"{% if page.url == '/top-10-problems/' %} class="is-active" aria-current="page"{% endif %}>Top 10 Problems</a></li>
+  <li><a href="{{ '/hackathons/' | relative_url }}"{% if page.url == '/hackathons/' %} class="is-active" aria-current="page"{% endif %}>Hackathons</a></li>
+  <li><a href="{{ '/about-us/' | relative_url }}"{% if page.url == '/about-us/' %} class="is-active" aria-current="page"{% endif %}>About Us</a></li>
+</ul>

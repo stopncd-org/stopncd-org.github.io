@@ -1,284 +1,159 @@
-/* ── Region banner image (India / Rural Georgia headers) ────────── */
-.problem-region-banner {
-  padding: 2rem 0 1.25rem;
-  background: #fff;
-  text-align: left;
-}
-.problem-region-banner img {
-  display: block;
-  /* Live site renders both banners at the same width (~22% viewport) so the
-     two regions look consistent side-by-side. Cap at 300px on desktop so the
-     India banner (native 800×300) does not overwhelm the layout; the Rural
-     Georgia banner (native 300×79) stays at natural size. */
-  width: 100%;
-  max-width: 300px;
-  height: auto;
-}
-.problem-region-banner-link {
-  display: inline-block;
-  line-height: 0;
-  text-decoration: none;
-}
-.page-content .problem-region-banner-link:hover,
-.problem-region-banner-link:hover {
-  text-decoration: none;
-  opacity: 0.92;
+/* ─── "Top 10 Problems" region image ────────────────────────────── */
+.region-banner { padding-top: var(--header-height); }
+.region-banner .fe { --rows-phone: 3; --rows: 5; }
+.region-banner .fe-img { --at-phone: left center; --at: left center; grid-area: 1 / 2 / 4 / 10; }
+.region-banner--problem .fe { --rows: 4; }
+@media (min-width: 768px) {
+  .region-banner .fe-img { grid-area: 2 / 2 / 5 / 8; }
+  .region-banner--problem .fe-img { grid-area: 2 / 2 / 5 / 11; }
 }
 
-/* ── Problem index page: breadcrumb + title ─────────────────────── */
-.problem-page-header .container,
-.problem-page-header {
-  max-width: 1500px;
-  padding-left: 4vw;
-  padding-right: 4vw;
+/* ─── Problem tiles ─────────────────────────────────────────────── */
+.prob-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 }
-.problem-breadcrumb {
+.prob-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 24px;
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.prob-card:hover { opacity: 0.9; }
+.prob-card-title {
+  margin: 16px 0 24px;
+  font-size: 28px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.prob-card-desc {
+  flex-grow: 1;
+  margin-bottom: 32px;
+  font-size: 18px;
+  line-height: 1.1;
+}
+.prob-card-btn {
+  margin-bottom: 16px;
+  padding: 8px 4px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  font-size: 24px;
+  line-height: 24px;
+  text-align: center;
+}
+
+/* ─── PDF link and expert panels ────────────────────────────────── */
+.download-text {
+  margin: 16px 0 24px;
+  color: darkblue;
+  font-size: 18px;
+  line-height: 1.1;
+}
+.download-text a { color: #000; text-decoration: none; }
+.download-text a:hover { text-decoration: underline 1px; }
+
+.panel-title {
+  margin: 16px 0 24px;
   font-family: "Work Sans", sans-serif;
-  font-size: 0.95rem;
-  color: #1470af;
-  margin-bottom: 0.5rem !important;
+  font-size: 28px;
+  letter-spacing: normal;
+  line-height: 1.1;
 }
-.problem-breadcrumb a {
-  color: #1470af;
-  text-decoration: none;
+.expert-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  color: #222;
+  font-size: 21px;
 }
-.problem-breadcrumb a:hover { text-decoration: underline; }
-
-/* Override global .page-content h1 { color: #1470af } — region titles are dark */
-.page-content .problem-region-title,
-.problem-region-title {
-  font-family: "Alice", Georgia, serif;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 400;
-  color: #222;           /* dark, not the global #1470af blue */
-  margin-bottom: 1.5rem;
-  line-height: 1.15;
+.expert-panel p { flex: 1 1 45%; margin: 5px 0; }
+@media (max-width: 768px) {
+  .expert-panel p { flex-basis: 100%; }
 }
 
-/* ── Colored problem banner ─────────────────────────────────────── */
+/* ─── Problem page: coloured banner ─────────────────────────────── */
 .problem-banner {
   position: relative;
-  padding: 1.25rem 0;
-  /* color set via inline style */
+  padding: 16px 0;
+  background: var(--problem-color);
+  color: #fff;
 }
-
-.problem-banner-inner {
-  padding-right: 140px; /* leave room for nav buttons */
-}
-
+.problem-banner-title,
+.problem-banner-desc { width: 90%; padding: 8px 16px; line-height: 1; }
 .problem-banner-title {
   font-family: "Work Sans", sans-serif;
-  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-size: 24px;
   font-weight: 700;
-  color: #fff;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  line-height: 1;
-  padding: 0.5rem 1rem;
-  margin: 0 !important;
+  letter-spacing: normal;
 }
+.problem-banner-desc { font-size: 18px; }
 
-.problem-banner-desc {
-  font-family: "Work Sans", sans-serif;
-  font-size: 1.05rem;
-  color: rgba(255,255,255,0.92);
-  line-height: 1.2;
-  padding: 0.5rem 1rem;
-  margin: 0 !important;
-}
-
-/* Prev / Next buttons in banner */
 .problem-nav-btns {
   position: absolute;
   top: 0;
   right: 0;
-  height: 100%;
-  padding: 0.5rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
-  gap: 0.4rem;
+  justify-content: space-between;
+  height: 100%;
+  padding: 8px;
 }
-
 .problem-nav-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: #fff;
-  text-decoration: none;
-  font-family: "Work Sans", sans-serif;
-  font-size: 1rem;
-  padding: 0.4rem 0.9rem;
-  border: 2px solid rgba(255,255,255,0.65);
+  padding: 8px 16px;
+  border: 2px solid #fff;
   border-radius: 6px;
-  transition: background 0.2s;
-  white-space: nowrap;
-}
-.problem-nav-btn:hover {
-  background: rgba(255,255,255,0.15);
+  font-size: 18px;
+  line-height: 25px;
+  text-align: center;
   text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
 }
-.problem-nav-btn svg { flex-shrink: 0; }
+.problem-nav-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.problem-nav-btn svg { display: inline; }
 
-/* ── Tab navigation bar ─────────────────────────────────────────── */
-.problem-tabs {
-  display: flex;
-  justify-content: space-around;
-  background-color: #222;
-  margin-top: 0.5rem;
-}
-
+/* ─── Problem page: tabs ────────────────────────────────────────── */
+.problem-tabs { display: flex; margin-top: 8px; background: #222; }
 .problem-tab {
+  flex: 1 1 0;
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 4px solid transparent;
   background: #222;
   color: #fff;
-  border: none;
-  border-bottom: 4px solid transparent;
-  padding: 1rem 0;
-  font-family: "Work Sans", sans-serif;
-  font-size: 1.05rem;
-  width: 100%;
+  font: inherit;
+  font-size: 18px;
+  line-height: normal;
   cursor: pointer;
-  transition: border-color 0.2s;
 }
 .problem-tab:hover,
-.problem-tab.active {
-  border-bottom: 4px solid var(--problem-color, #1470af);
-}
+.problem-tab.active { border-bottom-color: var(--problem-color); }
 
-/* ── Tab content ────────────────────────────────────────────────── */
-.problem-tab-body {
-  background: #fff;
-  padding: 0;
-}
+.tab-data { padding: 16px 32px; line-height: 1.4; }
+.tab-data + .tab-data { display: none; }
+.tab-data p { margin-bottom: 16px; }
+.tab-data p:has(+ ul) { margin-bottom: 0; }
+.tab-data ul + p { margin-top: 16px; }
 
-.tab-data {
-  padding: 1.25rem 2rem;
-  line-height: 1.6;
-  font-family: "Work Sans", sans-serif;
-  font-size: 1.05rem;
-  color: #000;
-}
-.tab-data p {
-  margin-bottom: 1rem;
-  font-size: 1.05rem;
-  color: #000;
-  line-height: 1.6;
-}
-.tab-data ul {
-  margin: 0.5rem 0 1rem 1.5rem;
-  font-size: 1rem;
-}
-.tab-data li { margin-bottom: 0.35rem; }
-.tab-data strong { font-weight: 700; }
+@media (max-width: 600px) {
+  .problem-banner-title { width: 100%; font-size: 28px; }
+  .problem-banner-desc { width: 100%; }
+  .problem-nav-btns { position: static; flex-direction: row; height: auto; }
+  .problem-nav-btn { font-size: 16px; line-height: 24px; }
 
-/* ── Problem card grid (on india / rural-georgia index pages) ───── */
-.prob-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 0;
-  /*
-   * Break out of the .container (max-width: 1100px) so the grid is full-width,
-   * then add padding that replicates the original Squarespace content area:
-   *   max-width: 1500px, padding: 0 4vw
-   * Formula: max(4vw, (100vw - 1500px)/2 + 4vw)
-   *   - At ≤1500px viewport: padding = 4vw  (e.g. 768px → 31px, 1280px → 51px)
-   *   - At >1500px viewport: padding = (100vw-1500px)/2 + 4vw  (1920px → 287px)
-   * This gives the same column counts as the original at every breakpoint.
-   */
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  width: 100vw;
-  padding-left:  max(4vw, calc((100vw - 1500px) / 2 + 4vw));
-  padding-right: max(4vw, calc((100vw - 1500px) / 2 + 4vw));
-  margin-top: 2rem;
-  margin-bottom: 0;
-}
-
-.prob-card {
-  color: #fff;
-  padding: 0 24px;       /* matches original .box { padding: 0px 24px } */
-  padding-top: 1rem;
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-  min-height: 260px;
-}
-/* Override the global `.page-content a { color: #000 }` +
-   `.page-content a:hover { text-decoration: underline }` so the card link and
-   all text inside stay white without an underline on hover. */
-.page-content .prob-card,
-.page-content .prob-card:hover,
-.page-content .prob-card:visited,
-.prob-card:hover,
-.prob-card:hover * {
-  color: #fff !important;
-  text-decoration: none !important;
-}
-.prob-card:hover { opacity: 0.9; }
-
-/* Title / description / button — prefixed with `.page-content` so they beat
-   the global `.page-content p { font-size: 1.15rem; color: #000 }` rule. */
-.page-content .prob-card-title,
-.prob-card-title {
-  font-family: "Work Sans", sans-serif;
-  font-size: 1.75rem;   /* 28px — matches original */
-  font-weight: 400;
-  text-transform: uppercase;
-  line-height: 1.1;
-  margin-top: 1rem;
-  margin-bottom: 1.5rem;
-  color: #fff;
-}
-
-.page-content .prob-card-desc,
-.prob-card-desc {
-  font-family: "Work Sans", sans-serif;
-  font-size: 1.125rem;  /* 18px — matches original */
-  line-height: 1.1;
-  color: rgba(255,255,255,0.92);
-  flex-grow: 1;
-  margin-bottom: 2rem;
-}
-
-.page-content .prob-card-btn,
-.prob-card-btn {
-  text-align: center;
-  padding: 0.5rem 0.25rem;
-  border-radius: 6px;
-  border: 2px solid rgba(255,255,255,0.5);
-  font-family: "Work Sans", sans-serif;
-  font-size: 1.5rem;    /* 24px — matches original .link font-size */
-  color: #fff;
-  align-self: stretch;
-  margin-bottom: 1rem;
-}
-
-/* ── Responsive ─────────────────────────────────────────────────── */
-@media (max-width: 640px) {
-  .problem-banner-inner { padding-right: 1rem; }
-
-  .problem-nav-btns {
-    position: static;
-    flex-direction: row;
-    justify-content: flex-start;
-    padding: 0.5rem 1rem 0.75rem;
-  }
-
-  .problem-tabs {
-    flex-direction: column;
-    gap: 2px;
-  }
-
+  .problem-tabs { flex-direction: column; gap: 2px; margin-top: 0; }
   .problem-tab {
-    border-bottom: 4px solid transparent;
+    padding: 16px 48px;
+    border-bottom: 0;
     border-left: 4px solid transparent;
-    padding: 0.75rem 3rem;
-    text-align: left;
   }
-  .problem-tab.active,
-  .problem-tab:hover {
-    border-left: 4px solid var(--problem-color, #1470af);
+  .problem-tab:hover,
+  .problem-tab.active {
+    border-left-color: var(--problem-color);
     border-bottom: 4px solid transparent;
   }
 }

@@ -1,21 +1,19 @@
-<header class="site-header">
+<header class="site-header" id="site-header">
   <div class="header-inner">
-    <a class="header-logo" href="{{ '/' | relative_url }}" aria-label="StopNCD Home">
-      <img src="{{ '/assets/images/logo.png' | relative_url }}"
-           alt="STOPNCD.org — Together, We Can Stop Non-Communicable Diseases"
-           height="60" />
+    <a class="header-logo" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/images/logo.png' | relative_url }}" width="1500" height="215"
+           alt="STOPNCD.org — Together, We Can Stop Non-Communicable Diseases" />
     </a>
     <nav class="header-nav" aria-label="Main navigation">
-      <ul>
-        <li><a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="is-active"{% endif %}>Home</a></li>
-        <li><a href="{{ '/top-10-problems/' | relative_url }}" {% if page.url contains '/top-10-problems' %}class="is-active"{% endif %}>Top 10 Problems</a></li>
-        <li><a href="{{ '/hackathons/' | relative_url }}" {% if page.url contains '/hackathons' %}class="is-active"{% endif %}>Hackathons</a></li>
-        <li><a href="{{ '/about-us/' | relative_url }}" {% if page.url contains '/about-us' %}class="is-active"{% endif %}>About Us</a></li>
-      </ul>
+      {% include nav-links.html %}
     </nav>
-    <button class="nav-hamburger" id="nav-open" aria-label="Open menu" aria-expanded="false">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay">
       <span></span><span></span>
     </button>
-    <button class="nav-close-btn" id="nav-close" aria-label="Close menu" style="display:none">&#x2715;</button>
   </div>
 </header>
+
+<!-- Full-screen menu for phones and narrow windows -->
+<nav class="nav-overlay" id="nav-overlay" aria-label="Menu">
+  {% include nav-links.html %}
+</nav>
