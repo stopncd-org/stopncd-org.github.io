@@ -1,0 +1,14 @@
+<section class="hero{% if page.hero_dim %} hero--dim{% endif %}">
+  <img class="hero-img" src="{{ page.hero_image | relative_url }}" alt="" style="object-position: {{ page.hero_position | default: '50% 50%' }}" />
+  {% if page.hero_title %}
+  <div class="hero-content">
+    <div class="fe fe-hero">
+      <h1 class="hero-title">{{ page.hero_title }}</h1>
+    </div>
+  </div>
+  {% endif %}
+  <!-- Curved edge between the photo and the section below it -->
+  <svg class="hero-curve" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0,0 C0,0 0.25,1 0.5,1 S1,0 1,0 V1.05 H0 Z" />
+  </svg>
+</section>
